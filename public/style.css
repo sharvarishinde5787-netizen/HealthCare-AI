@@ -1,0 +1,1202 @@
+
+/* ==============================
+   HEALTHCARE AI - MAIN DESIGN
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f7fc;
+    color: #172b4d;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   SIDEBAR
+================================ */
+
+.sidebar {
+    width: 250px;
+    background: #ffffff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e7edf5;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: #1769d2;
+    margin-bottom: 50px;
+}
+
+.logo span {
+    background: #1769d2;
+    color: white;
+    padding: 7px 10px;
+    border-radius: 10px;
+    margin-right: 7px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #66758c;
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #eaf3ff;
+    color: #1769d2;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #8996a9;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+================================ */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 40px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.top-header h2 {
+    font-size: 23px;
+    color: #17345c;
+}
+
+.top-header p {
+    color: #8492a6;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile > span {
+    background: #e4efff;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.profile small {
+    color: #8b98aa;
+    font-size: 11px;
+}
+
+
+/* ==============================
+   WELCOME SECTION
+================================ */
+
+.welcome-section {
+    background: linear-gradient(120deg, #1769d2, #3998ed);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 25px rgba(23, 105, 210, 0.15);
+}
+
+.welcome-section h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e5f1ff;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    opacity: 0.8;
+}
+
+
+/* ==============================
+   SECTION HEADINGS
+================================ */
+
+.monitoring-section,
+.patient-section {
+    margin-bottom: 35px;
+}
+
+.monitoring-section h2,
+.patient-section h2,
+.history-section h2 {
+    font-size: 21px;
+    color: #17345c;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #8795a9;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+
+/* ==============================
+   PATIENT INFORMATION
+================================ */
+
+.patient-section {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(25, 55, 100, 0.04);
+}
+
+.patient-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* ==============================
+   HEALTH CARDS
+================================ */
+
+.health-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.health-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #eaf0f7;
+    box-shadow: 0 5px 18px rgba(25, 55, 100, 0.04);
+    transition: 0.3s;
+}
+
+.health-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(25, 55, 100, 0.10);
+}
+
+.card-icon {
+    font-size: 30px;
+    background: #eaf3ff;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    margin-bottom: 20px;
+}
+
+.health-card h3 {
+    font-size: 17px;
+    color: #17345c;
+    margin-bottom: 8px;
+}
+
+.health-card p {
+    color: #8b98aa;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   INPUT FIELDS
+================================ */
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #53657f;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5f0;
+    border-radius: 9px;
+    outline: none;
+    background: #fbfdff;
+    font-size: 13px;
+    color: #263c5a;
+    font-family: inherit;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #2786e8;
+    box-shadow: 0 0 0 3px rgba(39, 134, 232, 0.10);
+}
+
+
+/* ==============================
+   BUTTONS
+================================ */
+
+.health-card button {
+    width: 100%;
+    background: #1769d2;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.health-card button:hover {
+    background: #0e54ae;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   AI ASSISTANT
+================================ */
+
+.assistant-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #eaf3ff;
+    border: 1px solid #d8eaff;
+    padding: 25px;
+    border-radius: 16px;
+    margin: 35px 0;
+}
+
+.assistant-icon {
+    font-size: 35px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.assistant-section h2 {
+    font-size: 18px;
+    color: #1769d2;
+    margin-bottom: 8px;
+}
+
+.assistant-section p {
+    font-size: 13px;
+    color: #66758c;
+    margin-bottom: 10px;
+}
+
+.assistant-section span {
+    color: #1769d2;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   HISTORY AND REPORTS
+================================ */
+
+.history-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(25, 55, 100, 0.04);
+}
+
+.history-section p {
+    color: #8795a9;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+footer {
+    padding: 25px 0;
+    text-align: center;
+    color: #8996a9;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1100px) {
+
+    .health-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .patient-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .health-cards,
+    .patient-form {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 21px;
+    }
+
+    .welcome-icon {
+        font-size: 40px;
+    }
+
+}
+
+/* =================================
+   STEP 7 - HEALTH HISTORY DESIGN
+================================= */
+
+/* Save Record Area */
+
+.save-record-area {
+    margin-top: 25px;
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.save-record-btn {
+    background: linear-gradient(120deg, #1769d2, #3998ed);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(23, 105, 210, 0.15);
+    transition: 0.3s;
+}
+
+.save-record-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 105, 210, 0.25);
+}
+
+.save-record-area p {
+    color: #8795a9;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* Health History Card */
+
+.history-section {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(25, 55, 100, 0.05);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.history-header h2 {
+    color: #17345c;
+    font-size: 21px;
+}
+
+.history-header p {
+    color: #8795a9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+
+/* Clear History Button */
+
+.delete-history-btn {
+    background: #fff0f0;
+    color: #d64545;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-history-btn:hover {
+    background: #ffe0e0;
+}
+
+
+/* History Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.history-table thead {
+    background: #eaf3ff;
+}
+
+.history-table th {
+    color: #1769d2;
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #edf1f7;
+    color: #53657f;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.history-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 750px) {
+
+    .save-record-area {
+        text-align: center;
+    }
+
+    .history-section {
+        padding: 18px;
+    }
+
+    .history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .delete-history-btn {
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   STEP 8 - CHATBOT DESIGN
+===================================== */
+
+.chat-container {
+    background: white;
+    border: 1px solid #e5edf7;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(25, 55, 100, 0.05);
+}
+
+.chat-messages {
+    height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    background: #f7faff;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: #e6f1ff;
+    color: #174c87;
+    padding: 13px 16px;
+    border-radius: 12px 12px 12px 3px;
+    max-width: 85%;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #1769d2;
+    color: white;
+    padding: 13px 16px;
+    border-radius: 12px 12px 3px 12px;
+    max-width: 85%;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 12px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+}
+
+.chat-input-area input:focus {
+    border-color: #1769d2;
+}
+
+.chat-input-area button {
+    background: #1769d2;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.chat-input-area button:hover {
+    background: #0e54ae;
+}
+
+.assistant-note {
+    font-size: 11px;
+    color: #8795a9;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .chat-input-area {
+        flex-direction: column;
+    }
+
+    .chat-input-area button {
+        width: 100%;
+    }
+}
+
+/* =================================
+   STEP 9 - HEALTH REPORT DESIGN
+================================= */
+
+.reports-section {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(25, 55, 100, 0.05);
+}
+
+.reports-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.reports-heading h2 {
+    color: #17345c;
+    font-size: 21px;
+}
+
+.reports-heading p {
+    color: #8795a9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.reports-heading button {
+    background: #1769d2;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.report-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.report-card {
+    background: #f5f9ff;
+    border: 1px solid #e3edfa;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.report-card span {
+    font-size: 27px;
+}
+
+.report-card h3 {
+    color: #718198;
+    font-size: 12px;
+    margin: 15px 0 10px;
+}
+
+.report-card h2 {
+    color: #1769d2;
+    font-size: 25px;
+}
+
+.report-card p {
+    color: #8795a9;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.report-details {
+    margin-top: 25px;
+    padding: 22px;
+    background: #eaf3ff;
+    border-radius: 13px;
+}
+
+.report-details h3 {
+    color: #1769d2;
+    margin-bottom: 15px;
+}
+
+.report-details p {
+    color: #53657f;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.report-disclaimer {
+    color: #8795a9;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .report-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .report-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+#bp-result {
+    white-space: pre-line;
+    line-height: 1.8;
+    padding: 15px;
+    font-size: 14px;
+}
+
+#oxygen-result {
+    white-space: pre-line;
+    line-height: 1.8;
+    padding: 15px;
+    font-size: 14px;
+}
+
+#heart-result {
+    white-space: pre-line;
+    line-height: 1.8;
+    padding: 15px;
+    font-size: 14px;
+}
+/* HEALTH PROGRESS CHARTS */
+
+#health-progress {
+    padding: 20px;
+}
+
+#health-progress h2 {
+    color: #1976d2;
+    margin-bottom: 10px;
+}
+
+.chart-container {
+    background: #ffffff;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 850px;
+}
+
+.chart-container h3 {
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
+
+/* DATE FILTER DESIGN */
+
+.chart-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0 25px;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid #e1eaf4;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.chart-filter label {
+    color: #1769aa;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.chart-filter select {
+    min-width: 170px;
+    padding: 11px 15px;
+    border: 1px solid #b8d4ed;
+    border-radius: 8px;
+    background: #f4f9ff;
+    color: #1769aa;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+.chart-filter select:hover,
+.chart-filter select:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+/* PDF DOWNLOAD BUTTON */
+
+.download-pdf-btn {
+    background: #1976d2;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s ease;
+}
+
+.download-pdf-btn:hover {
+    background: #12569b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.25);
+}
+
+/* LANGUAGE SELECTOR DESIGN */
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.language-selector label {
+    color: #1769aa;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.language-selector select {
+    padding: 8px 12px;
+    border: 1px solid #b8d4ed;
+    border-radius: 7px;
+    background: #f4f9ff;
+    color: #1769aa;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.language-selector select:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+@media (max-width: 600px) {
+    .language-selector {
+        flex-wrap: wrap;
+    }
+}
+
+/* ===============================
+   HEALTH REMINDER SYSTEM
+================================ */
+
+.reminders-section {
+    padding: 25px;
+}
+
+.reminders-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.reminders-heading h2 {
+    color: #1976d2;
+    margin-bottom: 8px;
+}
+
+.reminders-heading p {
+    color: #777;
+}
+
+/* Reminder Form */
+
+.reminder-form {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    margin-bottom: 25px;
+}
+
+.reminder-form h3 {
+    margin-bottom: 20px;
+    color: #1976d2;
+}
+
+.reminder-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+    color: #444;
+}
+
+.reminder-form input,
+.reminder-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.reminder-form input:focus,
+.reminder-form select:focus {
+    border-color: #1976d2;
+}
+
+.reminder-form button,
+#reminderList button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.reminder-form button:hover {
+    background: #125ca5;
+}
+
+/* Reminder List */
+
+.reminder-list-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.reminder-list-section h3 {
+    color: #1976d2;
+    margin-bottom: 20px;
+}
+
+.reminder-card {
+    background: #f4f8fd;
+    border-left: 4px solid #1976d2;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.reminder-card h4 {
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.reminder-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+#reminderList button {
+    background: #e53935;
+    padding: 9px 16px;
+    margin-top: 10px;
+}
+
+#reminderList button:hover {
+    background: #c62828;
+}
+
+/* VOICE ASSISTANT STYLING */
+
+.voice-status {
+    text-align: center;
+    color: #2563eb;
+    font-size: 14px;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+/* Microphone button */
+
+#micButton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+#micButton:hover {
+    background: #1d4ed8;
+    transform: scale(1.08);
+}
+
+#micButton:disabled {
+    background: #93c5fd;
+    cursor: not-allowed;
+}
+
+/* Listening animation */
+
+#micButton:disabled {
+    animation: micPulse 1s infinite;
+}
+
+@keyframes micPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    }
+}
+
+/* CHAT INPUT ALIGNMENT */
+
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    box-sizing: border-box;
+}
+
+#micButton {
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.chat-input-area button:last-child {
+    flex-shrink: 0;
+    height: 48px;
+}

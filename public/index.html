@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HealthCare AI | Smart Health Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>✚</span>
+        HealthCare AI
+    </div>
+
+    <nav>
+        <a href="#dashboard" class="active">
+            🏠 <span data-i18n="menuDashboard">Dashboard</span>
+        </a>
+
+        <a href="#monitoring">
+            ❤️ <span data-i18n="menuMonitoring">Health Monitoring</span>
+        </a>
+
+        <a href="#assistant">
+            🤖 <span data-i18n="menuAssistant">AI Assistant</span>
+        </a>
+
+        <a href="#history">
+            📊 <span data-i18n="menuHistory">Health History</span>
+        </a>
+
+        <a href="#reminders">🔔 Health Reminders</a>
+
+        <a href="#reports">
+            📄 <span data-i18n="menuReports">Reports</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p data-i18n="sidebarTagline">
+            Healthcare made smarter.
+        </p>
+    </div>
+
+</aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div>
+    <h2 data-i18n="dashboardTitle">
+        Health Dashboard
+    </h2>
+
+    <p data-i18n="dashboardSubtitle">
+        Monitor your health with intelligent insights.
+    </p>
+</div>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-selector">
+
+    <label for="languageSelect">🌐 Language:</label>
+
+    <select id="languageSelect" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="mr">मराठी</option>
+        <option value="hi">हिन्दी</option>
+    </select>
+
+</div>
+
+
+                <div class="profile">
+                    <span>👤</span>
+                    <div>
+                        <strong>Welcome User</strong>
+                        <small>Patient Dashboard</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+            <section id="dashboard" class="welcome-section">
+
+                <div>
+                    <h1>Your Health, Our Priority 💙</h1>
+
+                    <p>
+                        Monitor your vital health readings
+                        and understand your wellness information.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">✚</div>
+
+            </section>
+
+
+            <!-- PATIENT INFORMATION -->
+            <section class="patient-section">
+
+                <h2>Patient Information</h2>
+
+                <p class="section-description">
+                    Enter your basic information before monitoring.
+                </p>
+
+                <div class="patient-form">
+
+                    <div class="input-group">
+                        <label for="patientName">Patient Name</label>
+
+                        <input
+                            type="text"
+                            id="patientName"
+                            placeholder="Enter your name"
+                        >
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="age">Age (Years)</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="Enter your age"
+                            min="1"
+                            max="120"
+                        >
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="timing">Measurement Timing</label>
+
+                        <select id="timing">
+
+                            <option value="">Select timing</option>
+
+                            <option value="Morning">Morning</option>
+
+                            <option value="Afternoon">Afternoon</option>
+
+                            <option value="Evening">Evening</option>
+
+                            <option value="Night">Night</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+<!-- HEALTH MONITORING -->
+<section id="monitoring" class="monitoring-section">
+
+    <h2 data-i18n="monitoringTitle">Health Monitoring</h2>
+
+    <p class="section-description" data-i18n="monitoringDescription">
+        Enter your latest health readings.
+    </p>
+
+    <div class="health-cards">
+
+        <!-- BLOOD PRESSURE -->
+        <div class="health-card">
+
+            <div class="card-icon">🩺</div>
+
+            <h3 data-i18n="bpTitle">Blood Pressure</h3>
+            <p data-i18n="bpDescription">Enter your BP readings.</p>
+
+            <div class="input-group">
+                <label for="systolic" data-i18n="systolicLabel">
+                    Systolic (mmHg)
+                </label>
+
+                <input type="number" id="systolic"
+                    placeholder="Example: 120"
+                    data-i18n-placeholder="example120"
+                    min="1">
+            </div>
+
+            <div class="input-group">
+                <label for="diastolic" data-i18n="diastolicLabel">
+                    Diastolic (mmHg)
+                </label>
+
+                <input type="number" id="diastolic"
+                    placeholder="Example: 80"
+                    data-i18n-placeholder="example80"
+                    min="1">
+            </div>
+
+            <button onclick="analyzeBP()" data-i18n="analyzeBP">
+                Analyze BP
+            </button>
+
+            <div id="bp-result" class="result"></div>
+
+        </div>
+
+        <!-- OXYGEN LEVEL -->
+        <div class="health-card">
+
+            <div class="card-icon">🫁</div>
+
+            <h3 data-i18n="oxygenTitle">Oxygen Level</h3>
+            <p data-i18n="oxygenDescription">Enter your oxygen saturation.</p>
+
+            <div class="input-group">
+                <label for="oxygen" data-i18n="oxygenLabel">SpO₂ (%)</label>
+
+                <input type="number" id="oxygen"
+                    placeholder="Example: 98"
+                    data-i18n-placeholder="example98"
+                    min="1" max="100">
+            </div>
+
+            <button onclick="analyzeOxygen()" data-i18n="analyzeOxygen">
+                Analyze Oxygen
+            </button>
+
+            <div id="oxygen-result" class="result"></div>
+
+        </div>
+
+        <!-- HEART RATE -->
+        <div class="health-card">
+
+            <div class="card-icon">💓</div>
+
+            <h3 data-i18n="heartTitle">Heart Rate</h3>
+            <p data-i18n="heartDescription">Enter your heart rate.</p>
+
+            <div class="input-group">
+                <label for="heartRate" data-i18n="heartLabel">
+                    Heart Rate (BPM)
+                </label>
+
+                <input type="number" id="heartRate"
+                    placeholder="Example: 75"
+                    data-i18n-placeholder="example75"
+                    min="1">
+            </div>
+
+            <button onclick="analyzeHeartRate()" data-i18n="analyzeHeart">
+                Analyze Heart Rate
+            </button>
+
+            <div id="heart-result" class="result"></div>
+
+        </div>
+
+    </div>
+
+    <div class="save-record-area">
+        <button class="save-record-btn" onclick="saveHealthRecord()">
+            💾 <span data-i18n="saveRecord">Save Health Record</span>
+        </button>
+
+        <p data-i18n="saveDescription">
+            Save your completed health readings for future reference.
+        </p>
+    </div>
+
+</section>
+
+
+
+
+            
+            
+<!-- AI ASSISTANT -->
+<section id="assistant" class="assistant-section">
+
+    <h2>🤖 AI Health Assistant</h2>
+    <p>Ask questions about general health and wellness.</p>
+
+    <div class="chat-container">
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="bot-message">
+                Hello! 👋 Welcome to HealthCare AI.
+                How can I help you today?
+            </div>
+        </div>
+
+<div class="chat-input-area">
+
+    <input
+        type="text"
+        id="userMessage"
+        placeholder="Ask your health question..."
+    >
+
+    <button onclick="startVoiceRecognition()" id="micButton">
+        🎤
+    </button>
+
+    <button onclick="sendMessage()">
+        Send ➤
+    </button>
+
+</div>
+
+<p id="voiceStatus" class="voice-status">
+    Click the microphone to speak.
+</p>
+
+
+    </div>
+
+    <p class="assistant-note">
+        Note: This assistant provides general educational
+        information only. It does not diagnose diseases.
+    </p>
+   
+
+</section>
+
+
+
+            
+<!-- HEALTH HISTORY -->
+
+<section id="history" class="history-section">
+
+    <div class="history-header">
+
+        <div>
+            <h2 data-i18n="historyTitle">Health History</h2>
+
+            <p data-i18n="historySubtitle">
+                Your previously saved health readings.
+            </p>
+        </div>
+
+        <button class="delete-history-btn"
+                onclick="deleteHealthHistory()"
+                data-i18n="clearHistory">
+            Clear History
+        </button>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th data-i18n="dateTime">Date & Time</th>
+                    <th data-i18n="patient">Patient</th>
+                    <th data-i18n="age">Age</th>
+                    <th data-i18n="bp">BP</th>
+                    <th data-i18n="spo2">SpO₂</th>
+                    <th data-i18n="heartRate">Heart Rate</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTableBody">
+
+                <tr>
+                    <td colspan="6" data-i18n="noRecords">
+                        No saved records yet.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+
+            
+<!-- HEALTH REPORTS -->
+
+<section id="reports" class="reports-section">
+
+    <div class="reports-heading">
+        <div>
+            <h2 data-i18n="reportsTitle">📊 Health Reports</h2>
+            <p data-i18n="reportsSubtitle">Your latest health information at a glance.</p>
+        </div>
+
+        <button onclick="generateHealthReport()" data-i18n="refreshReport">
+            🔄 Refresh Report
+        </button>
+    </div>
+
+    <div class="report-cards">
+
+        <div class="report-card">
+            <span>📁</span>
+            <h3 data-i18n="totalRecordsTitle">Total Records</h3>
+            <h2 id="totalRecords">0</h2>
+        </div>
+
+        <div class="report-card">
+            <span>🩺</span>
+            <h3 data-i18n="latestBP">Latest Blood Pressure</h3>
+            <h2 id="reportBP">--</h2>
+            <p>mmHg</p>
+        </div>
+
+        <div class="report-card">
+            <span>🫁</span>
+            <h3 data-i18n="latestOxygen">Latest Oxygen</h3>
+            <h2 id="reportOxygen">--</h2>
+            <p>SpO₂ (%)</p>
+        </div>
+
+        <div class="report-card">
+            <span>💓</span>
+            <h3 data-i18n="latestHeart">Latest Heart Rate</h3>
+            <h2 id="reportHeart">--</h2>
+            <p>BPM</p>
+        </div>
+
+    </div>
+
+    <div class="report-details">
+        <h3 data-i18n="latestDetails">Latest Measurement Details</h3>
+        <p id="reportPatient">Patient: --</p>
+        <p id="reportAge">Age: --</p>
+        <p id="reportTiming">Timing: --</p>
+        <p id="reportDate">Date: --</p>
+    </div>
+
+    <p class="report-disclaimer" data-i18n="reportDisclaimer">
+        Note: This report displays saved readings for reference only.
+        It does not provide a medical diagnosis.
+    </p>
+
+    <button onclick="downloadHealthPDF()" class="download-pdf-btn">
+        <span>📄</span>
+        <span data-i18n="downloadPDF">Download Health Report (PDF)</span>
+    </button>
+
+</section>
+
+<!-- HEALTH REMINDERS SECTION -->
+
+<section id="reminders" class="reminders-section">
+
+    <div class="reminders-heading">
+        <div>
+            <h2 data-i18n="remindersTitle">🔔 Health Reminders</h2>
+            <p data-i18n="remindersSubtitle">
+                Schedule and manage your health reminders.
+            </p>
+        </div>
+    </div>
+
+    <div class="reminder-form">
+
+        <h3 data-i18n="createReminder">Create New Reminder</h3>
+
+        <label for="reminderTitle" data-i18n="reminderTitleLabel">
+            Reminder Title
+        </label>
+
+        <input type="text" id="reminderTitle"
+            placeholder="Example: Check Blood Pressure"
+            data-i18n-placeholder="reminderPlaceholder">
+
+        <label for="reminderType" data-i18n="reminderTypeLabel">
+            Reminder Type
+        </label>
+
+        <select id="reminderType">
+            <option value="Blood Pressure" data-i18n="typeBP">Blood Pressure</option>
+            <option value="Oxygen Level" data-i18n="typeOxygen">Oxygen Level</option>
+            <option value="Heart Rate" data-i18n="typeHeart">Heart Rate</option>
+            <option value="General Health" data-i18n="typeGeneral">General Health</option>
+        </select>
+
+        <label for="reminderDate" data-i18n="reminderDateLabel">
+            Reminder Date
+        </label>
+        <input type="date" id="reminderDate">
+
+        <label for="reminderTime" data-i18n="reminderTimeLabel">
+            Reminder Time
+        </label>
+        <input type="time" id="reminderTime">
+
+        <label for="reminderRepeat" data-i18n="repeatLabel">
+            Repeat Reminder
+        </label>
+
+        <select id="reminderRepeat">
+            <option value="once" data-i18n="once">One Time</option>
+            <option value="daily" data-i18n="daily">Daily</option>
+            <option value="weekly" data-i18n="weekly">Weekly</option>
+        </select>
+
+        <button onclick="addHealthReminder()" data-i18n="addReminder">
+            ➕ Add Reminder
+        </button>
+
+    </div>
+
+    <div class="reminder-list-section">
+
+        <h3 data-i18n="myReminders">My Reminders</h3>
+
+        <div id="reminderList">
+            <p data-i18n="noReminders">No reminders added yet.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- HEALTH PROGRESS CHARTS -->
+<section id="health-progress" class="content-section">
+
+    <h2>Health Progress Charts</h2>
+    <p>Track your health readings over time.</p>
+    <div class="chart-filter">
+
+    <label for="chartFilter">Select Time Period:</label>
+
+    <select id="chartFilter" onchange="updateHealthCharts()">
+        <option value="all">All Records</option>
+        <option value="7">Last 7 Days</option>
+        <option value="30">Last 30 Days</option>
+    </select>
+
+</div>
+
+    <div class="chart-container">
+
+        <h3>Blood Pressure Progress</h3>
+        <canvas id="bpChart"></canvas>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h3>Oxygen Level Progress</h3>
+        <canvas id="oxygenChart"></canvas>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h3>Heart Rate Progress</h3>
+        <canvas id="heartChart"></canvas>
+
+    </div>
+
+</section>
+
+
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                <p>
+                    Disclaimer: This website provides educational
+                    health information only. It does not diagnose
+                    diseases or replace professional medical advice.
+                </p>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
